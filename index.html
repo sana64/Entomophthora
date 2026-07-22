@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Entomophthora — гриб, управляющий мухами</title>
-    <!-- Шрифты Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
@@ -29,7 +28,6 @@
             padding: 0 24px;
         }
 
-        /* Шапка */
         header {
             padding: 32px 0 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -100,9 +98,8 @@
             border-bottom-color: #7a9e6b;
         }
 
-        /* Герой */
         .hero {
-            padding: 80px 0 60px;
+            padding: 60px 0 50px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -153,58 +150,54 @@
         }
 
         .hero-image {
-            flex: 1 1 400px;
+            flex: 1 1 420px;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
-        .hero-image .card {
-            background: #181e20;
-            padding: 32px 28px;
-            border-radius: 40px;
-            border: 1px solid #2a3236;
-            max-width: 420px;
+        .photo-card {
             width: 100%;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            max-width: 540px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid #2a3236;
+            background: #141a1c;
+            transition: transform 0.25s;
         }
 
-        .hero-image .card h3 {
-            font-size: 20px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .photo-card:hover {
+            transform: scale(1.01);
         }
 
-        .hero-image .card ul {
-            list-style: none;
-            padding: 0;
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #1d2426;
         }
 
-        .hero-image .card li {
-            padding: 10px 0;
-            border-bottom: 1px solid #262e31;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 15px;
+        .photo-caption {
+            padding: 14px 20px 18px;
+            font-size: 14px;
+            color: #b0b8be;
+            background: #141a1c;
+            border-top: 1px solid #232b2e;
         }
 
-        .hero-image .card li:last-child {
-            border-bottom: none;
+        .photo-caption strong {
+            color: #d4e8ca;
         }
 
-        .badge {
-            background: #2a3a2d;
-            color: #b6d7a8;
-            padding: 4px 12px;
-            border-radius: 40px;
+        .photo-caption .credit {
+            float: right;
+            color: #6f7c82;
             font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
         }
 
-        /* Секции */
         section {
             padding: 64px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.04);
@@ -277,7 +270,6 @@
             font-weight: 500;
         }
 
-        /* Цитата */
         .quote-block {
             background: #101618;
             border-radius: 40px;
@@ -301,7 +293,6 @@
             font-size: 16px;
         }
 
-        /* Список фактов */
         .facts-list {
             display: flex;
             flex-direction: column;
@@ -330,7 +321,58 @@
             color: #c8d0d4;
         }
 
-        /* Подвал */
+        .audio-block {
+            margin-top: 40px;
+            padding: 28px 32px;
+            background: #141a1c;
+            border-radius: 60px;
+            border: 1px solid #2a3236;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .audio-block .audio-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .audio-block .audio-label .icon {
+            font-size: 28px;
+        }
+
+        .audio-block .audio-label span {
+            color: #b6d7a8;
+        }
+
+        .audio-block audio {
+            flex: 1 1 300px;
+            min-width: 200px;
+            height: 40px;
+            border-radius: 40px;
+            background: #1d2426;
+            outline: none;
+        }
+
+        .audio-block audio::-webkit-media-controls-panel {
+            background: #1d2426;
+        }
+
+        .audio-block .audio-meta {
+            font-size: 13px;
+            color: #6f7c82;
+        }
+
+        .audio-block .audio-meta strong {
+            color: #b0b8be;
+            font-weight: 500;
+        }
+
         footer {
             padding: 40px 0 32px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -351,7 +393,6 @@
             color: #c0dbb5;
         }
 
-        /* Адаптив */
         @media (max-width: 700px) {
             .hero-text h1 {
                 font-size: 38px;
@@ -366,6 +407,18 @@
             .facts-list .fact {
                 border-radius: 24px;
                 padding: 16px 20px;
+            }
+            .photo-card {
+                max-width: 100%;
+            }
+            .audio-block {
+                border-radius: 30px;
+                padding: 20px 22px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .audio-block audio {
+                width: 100%;
             }
         }
     </style>
@@ -389,7 +442,7 @@
 
 <main>
     <div class="container">
-        <!-- Герой -->
+        <!-- Герой с фото -->
         <section class="hero" id="home">
             <div class="hero-text">
                 <h1>Гриб, который <i>переписывает</i> поведение мух</h1>
@@ -401,15 +454,23 @@
                 <a href="#about" class="btn">Узнать больше</a>
             </div>
             <div class="hero-image">
-                <div class="card">
-                    <h3>🧬 Ключевые факты</h3>
-                    <ul>
-                        <li><span>🎯</span> Хозяин: <strong>Musca domestica</strong></li>
-                        <li><span>🧫</span> Тип: <strong>Зигомицет</strong></li>
-                        <li><span>⏳</span> Инкубация: <strong>3–5 дней</strong></li>
-                        <li><span>📏</span> Споры: <strong>до 20 мкм</strong></li>
-                        <li><span>🌍</span> Ареал: <strong>повсеместно</strong></li>
-                    </ul>
+                <div class="photo-card">
+                    <!-- ███ НОВАЯ ФОТОГРАФИЯ С ВАШЕГО РЕПОЗИТОРИЯ ███ -->
+                    <img 
+                        src="https://raw.githubusercontent.com/sana64/Entomophthora/main/mushroom.png" 
+                        alt="Муха, заражённая грибом Entomophthora muscae"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    />
+                    <!-- Запасной вариант, если фото не загрузилось -->
+                    <div style="display:none; padding:60px 20px; text-align:center; background:#1d2426; color:#88969c; aspect-ratio:16/10;">
+                        <span style="font-size:48px;">🍄</span>
+                        <p style="margin-top:12px;">Фото: муха с грибом <em>Entomophthora</em></p>
+                        <p style="font-size:13px; color:#6f7c82;">(файл mushroom.png не найден)</p>
+                    </div>
+                    <div class="photo-caption">
+                        <strong>Musca domestica</strong> с характерными белыми кольцами — спороносные структуры гриба
+                        <span class="credit">© sana64 / GitHub</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -506,7 +567,7 @@
             </div>
         </section>
 
-        <!-- Факты -->
+        <!-- Факты + Аудио -->
         <section id="facts">
             <h2 class="section-title">Интересные факты</h2>
             <div class="facts-list">
@@ -525,6 +586,21 @@
                 <div class="fact">
                     <span class="num">04</span>
                     <p><strong>Древний род</strong> — ископаемые остатки Entomophthora найдены в янтаре возрастом 40 млн лет.</p>
+                </div>
+            </div>
+
+            <!-- Аудиоплеер -->
+            <div class="audio-block">
+                <div class="audio-label">
+                    <span class="icon">🎵</span>
+                    <span>Муха — источник заразы</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+                    Ваш браузер не поддерживает аудиоплеер.
+                </audio>
+                <div class="audio-meta">
+                    <strong>Константин Мамонов</strong> · группа «Дым»
                 </div>
             </div>
         </section>
