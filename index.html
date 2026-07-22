@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entomophthora — гриб, управляющий мухами</title>
+    <!-- Шрифты Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d0e;
+            color: #e3e6e8;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Шапка */
+        header {
+            padding: 32px 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 0;
+            background: rgba(11, 13, 14, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #7a9e6b;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(122, 158, 107, 0.3);
+        }
+
+        .logo-icon::after {
+            content: "🍄";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: #b6d7a8;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        nav a {
+            color: #b0b8be;
+            text-decoration: none;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover {
+            color: #d4e8ca;
+            border-bottom-color: #7a9e6b;
+        }
+
+        /* Герой */
+        .hero {
+            padding: 80px 0 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 i {
+            color: #b6d7a8;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #b0b8be;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7a9e6b;
+            color: #0b0d0e;
+            padding: 14px 34px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: background 0.25s, transform 0.15s;
+            box-shadow: 0 6px 24px rgba(122, 158, 107, 0.25);
+        }
+
+        .btn:hover {
+            background: #93b884;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image .card {
+            background: #181e20;
+            padding: 32px 28px;
+            border-radius: 40px;
+            border: 1px solid #2a3236;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-image .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-image .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hero-image .card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #262e31;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .hero-image .card li:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            background: #2a3a2d;
+            color: #b6d7a8;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* Секции */
+        section {
+            padding: 64px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .section-title {
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            color: #98a2a8;
+            max-width: 600px;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .card-item {
+            background: #141a1c;
+            border-radius: 28px;
+            padding: 28px 24px;
+            border: 1px solid #232b2e;
+            transition: border-color 0.25s, transform 0.2s;
+        }
+
+        .card-item:hover {
+            border-color: #4f6b4a;
+            transform: translateY(-4px);
+        }
+
+        .card-item .emoji-big {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card-item h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-item p {
+            color: #b0b8be;
+            font-size: 15px;
+        }
+
+        .card-item .tag {
+            display: inline-block;
+            margin-top: 14px;
+            background: #1f2a22;
+            color: #b6d7a8;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Цитата */
+        .quote-block {
+            background: #101618;
+            border-radius: 40px;
+            padding: 48px 40px;
+            border-left: 6px solid #7a9e6b;
+            margin: 20px 0 10px;
+        }
+
+        .quote-block blockquote {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.3px;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 16px;
+            color: #88969c;
+            font-style: normal;
+            font-size: 16px;
+        }
+
+        /* Список фактов */
+        .facts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 700px;
+        }
+
+        .facts-list .fact {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: #141a1c;
+            padding: 18px 24px;
+            border-radius: 60px;
+            border: 1px solid #232b2e;
+        }
+
+        .facts-list .fact .num {
+            font-weight: 700;
+            color: #7a9e6b;
+            font-size: 20px;
+            min-width: 36px;
+        }
+
+        .facts-list .fact p {
+            color: #c8d0d4;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 40px 0 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #6f7c82;
+            font-size: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        footer a {
+            color: #9aaf92;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #c0dbb5;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            .hero-text h1 {
+                font-size: 38px;
+            }
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .quote-block blockquote {
+                font-size: 20px;
+            }
+            .facts-list .fact {
+                border-radius: 24px;
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">
+            <span class="logo-icon"></span>
+            <span>Entomophthora</span>
+        </div>
+        <nav>
+            <a href="#about">О грибе</a>
+            <a href="#cycle">Жизненный цикл</a>
+            <a href="#facts">Факты</a>
+            <a href="#research">Исследования</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Герой -->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <h1>Гриб, который <i>переписывает</i> поведение мух</h1>
+                <p>
+                    <em>Entomophthora muscae</em> — паразитический гриб, заражающий комнатных мух.
+                    Он управляет их нервной системой, заставляя подниматься на возвышенности
+                    перед смертью, чтобы распространить споры.
+                </p>
+                <a href="#about" class="btn">Узнать больше</a>
+            </div>
+            <div class="hero-image">
+                <div class="card">
+                    <h3>🧬 Ключевые факты</h3>
+                    <ul>
+                        <li><span>🎯</span> Хозяин: <strong>Musca domestica</strong></li>
+                        <li><span>🧫</span> Тип: <strong>Зигомицет</strong></li>
+                        <li><span>⏳</span> Инкубация: <strong>3–5 дней</strong></li>
+                        <li><span>📏</span> Споры: <strong>до 20 мкм</strong></li>
+                        <li><span>🌍</span> Ареал: <strong>повсеместно</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- О грибе -->
+        <section id="about">
+            <h2 class="section-title">Что такое Entomophthora?</h2>
+            <p class="section-sub">
+                Род энтомопатогенных грибов, специализирующихся на двукрылых насекомых.
+                Их жизненный цикл — шедевр эволюционной биологии.
+            </p>
+            <div class="grid-2">
+                <div class="card-item">
+                    <span class="emoji-big">🔬</span>
+                    <h4>Микология</h4>
+                    <p>
+                        Относится к отделу <strong>Zoopagomycota</strong>. Гифы проникают
+                        через кутикулу мухи и прорастают во внутренние органы.
+                    </p>
+                    <span class="tag">Zoopagomycota</span>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">🧠</span>
+                    <h4>Манипуляция</h4>
+                    <p>
+                        Гриб воздействует на нервную систему мухи, вызывая
+                        <strong>«поведение альпинизма»</strong> — муха заползает наверх
+                        и прикрепляется к субстрату.
+                    </p>
+                    <span class="tag">зомби-паразит</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Жизненный цикл -->
+        <section id="cycle">
+            <h2 class="section-title">Жизненный цикл</h2>
+            <p class="section-sub">
+                От заражения до распространения спор — всего 5–7 дней.
+            </p>
+            <div class="grid-3">
+                <div class="card-item">
+                    <span class="emoji-big">💨</span>
+                    <h4>1. Споры</h4>
+                    <p>
+                        Конидии (споры) попадают на кутикулу мухи и прорастают,
+                        образуя аппрессорий для проникновения.
+                    </p>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">🪰</span>
+                    <h4>2. Колонизация</h4>
+                    <p>
+                        Гифы распространяются в гемолимфе, питаясь тканями.
+                        Муха становится вялой, перестаёт питаться.
+                    </p>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">🏔️</span>
+                    <h4>3. Альпинизм</h4>
+                    <p>
+                        Гриб заставляет муху взобраться на высокую точку
+                        (стебель, стена) и прикрепиться.
+                    </p>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">🌿</span>
+                    <h4>4. Споруляция</h4>
+                    <p>
+                        После гибели хозяина из тела мухи прорастают конидиеносцы,
+                        выбрасывая новые споры в воздух.
+                    </p>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">🔄</span>
+                    <h4>5. Заражение</h4>
+                    <p>
+                        Споры оседают на других мухах, и цикл повторяется.
+                        Одна заражённая муха может дать до 100 000 спор.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Цитата -->
+        <section>
+            <div class="quote-block">
+                <blockquote>
+                    «Entomophthora muscae — это не просто паразит, это дирижёр
+                    поведения. Он превращает муху в машину для распространения
+                    своих генов».
+                </blockquote>
+                <cite>— Доктор Каролин Эйли, энтомолог</cite>
+            </div>
+        </section>
+
+        <!-- Факты -->
+        <section id="facts">
+            <h2 class="section-title">Интересные факты</h2>
+            <div class="facts-list">
+                <div class="fact">
+                    <span class="num">01</span>
+                    <p><strong>Невероятная точность</strong> — гриб поражает только мух, не затрагивая других насекомых.</p>
+                </div>
+                <div class="fact">
+                    <span class="num">02</span>
+                    <p><strong>Смерть на высоте</strong> — мухи всегда поднимаются на 20–30 см выше места заражения.</p>
+                </div>
+                <div class="fact">
+                    <span class="num">03</span>
+                    <p><strong>Биологический контроль</strong> — изучается как природный регулятор численности мух.</p>
+                </div>
+                <div class="fact">
+                    <span class="num">04</span>
+                    <p><strong>Древний род</strong> — ископаемые остатки Entomophthora найдены в янтаре возрастом 40 млн лет.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Исследования -->
+        <section id="research">
+            <h2 class="section-title">Исследования</h2>
+            <p class="section-sub">
+                Современные работы раскрывают молекулярные механизмы управления поведением хозяина.
+            </p>
+            <div class="grid-2">
+                <div class="card-item">
+                    <span class="emoji-big">🧪</span>
+                    <h4>Генетика</h4>
+                    <p>
+                        Идентифицированы гены, отвечающие за продукцию токсинов,
+                        влияющих на нейротрансмиттеры мухи.
+                    </p>
+                    <span class="tag">молекулярная биология</span>
+                </div>
+                <div class="card-item">
+                    <span class="emoji-big">📡</span>
+                    <h4>Эпидемиология</h4>
+                    <p>
+                        Модели распространения спор в городских средах.
+                        Используется для прогнозирования вспышек.
+                    </p>
+                    <span class="tag">экология</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%;">
+        <span>© 2026 Entomophthora Research Hub</span>
+        <span>
+            <a href="#">GitHub</a> · <a href="#">arXiv</a> · <a href="#">Mycologia</a>
+        </span>
+    </div>
+</footer>
+
+</body>
+</html>
